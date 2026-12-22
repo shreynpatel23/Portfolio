@@ -19,90 +19,82 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/styles.css?v=18" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/styles.css?v=20" />
     <script>
-      // Hide animated content only when motion is allowed; show it anyway if scripts fail to load.
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("js");
-        setTimeout(function () {
-          if (!window.__motionReady) document.documentElement.classList.remove("js");
-        }, 3000);
-      }
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("rm");
+        else {
+          /* Scroll-driven sections. Falls back to plain lists if the script never arrives. */
+          d.classList.add("pinned");
+          setTimeout(function () { if (!window.__pinReady) d.classList.remove("pinned"); }, 3000);
+        }
+      })();
     </script>
   </head>
 
   <body>
     <a class="skip" href="#work">Skip to work</a>
-    <div class="progress" aria-hidden="true"><span></span></div>
-    <div class="spotlight" aria-hidden="true"></div>
 
     <!-- NAV -->
     <header class="nav">
-      <a href="#top" class="nav__mark" aria-label="shreynpatel.com, back to top">shreynpatel<span>.com</span></a>
-      <nav aria-label="Primary">
-        <ul class="nav__links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <a href="Shrey_Patel_Resume.pdf" download="Shrey-Patel-Resume.pdf" class="btn btn--small magnetic">Resume</a>
+      <div class="wrap nav__in">
+        <a href="#top" class="nav__mark" aria-label="shreynpatel.com, back to top">shreynpatel<span>.com</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav__links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="Shrey_Patel_Resume.pdf" download="Shrey-Patel-Resume.pdf" class="btn btn--small">Resume</a>
+      </div>
     </header>
 
     <main id="top">
       <!-- HERO -->
       <section class="hero">
-        <div class="grid-bg" aria-hidden="true"></div>
-        <div class="orb orb--a" aria-hidden="true"></div>
-        <div class="orb orb--b" aria-hidden="true"></div>
-
-        <div class="hero__inner">
-          <p class="eyebrow reveal-up">
-            <span class="dot"></span> Engineering Manager · Senior Frontend Engineer
-          </p>
-          <h1 class="hero__title">
-            <span class="line"><span class="split">Shrey Patel</span></span>
-          </h1>
-          <p class="hero__lede">
+        <canvas class="hero__field" aria-hidden="true"></canvas>
+        <div class="wrap hero__in">
+          <p class="eyebrow enter" style="--i: 0"><span class="dot"></span> Engineering Manager · Senior Frontend Engineer</p>
+          <h1 class="hero__title"><span class="mask"><span class="enter enter--rise" style="--i: 1">Shrey Patel</span></span></h1>
+          <p class="hero__lede enter" style="--i: 2">
             I build systems people
-            <em class="serif">rely on</em>, and the teams that
-            <span class="rotator" aria-live="polite"><span class="rotator__word">ship them.</span></span>
+            <em>rely on</em>, and the teams that
+            <span class="rotator"><span class="rotator__word">ship them.</span></span>
           </p>
-          <p class="hero__sub reveal-up">
+          <p class="hero__sub enter" style="--i: 3">
             Seven years of React, Next.js and TypeScript in production. From a startup's first
             frontend hire to leading 18 engineers across web, backend, mobile and DevOps.
           </p>
-          <div class="hero__cta reveal-up">
-            <a href="#work" class="btn btn--accent magnetic">See selected work <span aria-hidden="true">↓</span></a>
-            <a href="mailto:shreynpatel23@gmail.com" class="btn btn--ghost magnetic">shreynpatel23@gmail.com</a>
+          <div class="hero__cta enter" style="--i: 4">
+            <a href="#work" class="btn btn--accent">See selected work <span class="btn__ico" aria-hidden="true">↓</span></a>
+            <a href="mailto:shreynpatel23@gmail.com" class="btn btn--ghost">shreynpatel23@gmail.com</a>
           </div>
         </div>
-
-        <dl class="stats">
-          <div class="stat">
-            <dt>Years shipping</dt>
-            <dd><span class="count" data-to="7">7</span>+</dd>
-          </div>
-          <div class="stat">
-            <dt>Engineers I lead</dt>
-            <dd><span class="count" data-to="18">18</span></dd>
-          </div>
-          <div class="stat">
-            <dt>SaaS shipped solo</dt>
-            <dd><span class="count" data-to="4">4</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Leads on a platform I built</dt>
-            <dd><span class="count" data-to="8">8</span>M+</dd>
-          </div>
-        </dl>
-
-        <div class="scroll-cue" aria-hidden="true"><span></span></div>
+        <div class="wrap">
+          <dl class="stats enter" style="--i: 5">
+            <div class="stat">
+              <dt>Years shipping</dt>
+              <dd>7+</dd>
+            </div>
+            <div class="stat">
+              <dt>Engineers I lead</dt>
+              <dd>18</dd>
+            </div>
+            <div class="stat">
+              <dt>SaaS shipped solo</dt>
+              <dd>4</dd>
+            </div>
+            <div class="stat">
+              <dt>Leads on a platform I built</dt>
+              <dd>8M+</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <!-- MARQUEE -->
@@ -119,435 +111,522 @@
 
       <!-- WORK -->
       <section class="work" id="work">
-        <header class="section-head">
+        <header class="wrap head">
           <p class="kicker">01 · Selected work</p>
-          <h2 class="section-title split-lines">Products I designed, built and shipped.</h2>
-          <p class="section-sub reveal-up">
+          <h2 class="title">Products I designed, built and shipped.</h2>
+          <p class="sub">
             Four products built for clients as the sole or lead engineer, and the capstone that started it.
             The visuals are illustrations I built in code, not screenshots of client systems.
           </p>
         </header>
 
-        <div class="stack">
-          <!-- SURFACEMAP -->
-          <article class="card" style="--hue: 280">
-            <div class="card__text">
-              <div class="card__meta">
-                <span class="tag">Client · CC Marketing Group</span>
-                <span class="mono">01 / 05</span>
-              </div>
-              <h3 class="card__title">Surfacemap</h3>
-              <p class="card__tagline">Brand perception across four LLMs, for agencies.</p>
-              <p class="card__body">
-                Each analysis sends 20 questions to four models, 80 calls per run, and scores every
-                model from 0 to 100. I was the sole engineer, and I designed how the data is shown:
-                a heatmap of each model by funnel stage, a treemap of the sources models cite, and a
-                timeline of how standing drifts.
-              </p>
-              <ul class="card__points">
-                <li>Runs execute as durable background workflows that retry when stuck</li>
-                <li>Reworked scoring when hallucinating models gave near-identical results</li>
-              </ul>
-              <p class="card__aside">I built the same for India as my own product: <a href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in</a></p>
-              <a class="link-arrow" href="https://surfacemap.cc" target="_blank" rel="noopener">surfacemap.cc <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="card__visual" aria-hidden="true">
-              <div class="viz viz--heat">
-                <div class="viz__head"><span>Model × stage</span><span class="mono">sample data</span></div>
-                <div class="heat">
-                  <span></span><b>Aware</b><b>Consider</b><b>Decide</b><b>Value</b>
-                  <b>GPT</b><i style="--v:.9"></i><i style="--v:.7"></i><i style="--v:.55"></i><i style="--v:.4"></i>
-                  <b>Claude</b><i style="--v:.75"></i><i style="--v:.8"></i><i style="--v:.6"></i><i style="--v:.5"></i>
-                  <b>Gemini</b><i style="--v:.5"></i><i style="--v:.45"></i><i style="--v:.7"></i><i style="--v:.3"></i>
-                  <b>Perplx</b><i style="--v:.65"></i><i style="--v:.35"></i><i style="--v:.5"></i><i style="--v:.85"></i>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="track" id="projects">
+        <div class="pin wrap">
+          <div class="pick">
+            <nav class="pick__tabs" aria-label="Projects">
+              <a class="pick__tab" href="#surfacemap"><span class="mono">01</span>Surfacemap</a>
+              <a class="pick__tab" href="#oro-ai"><span class="mono">02</span>Oro AI</a>
+              <a class="pick__tab" href="#rategate"><span class="mono">03</span>Rategate</a>
+              <a class="pick__tab" href="#awayme"><span class="mono">04</span>Awayme</a>
+              <a class="pick__tab" href="#pharmatrack"><span class="mono">05</span>PharmaTrack</a>
+            </nav>
+            <p class="pick__count mono" aria-live="polite"><b>01</b> / 05</p>
+            <button type="button" class="round" data-step="-1" aria-label="Previous project">←</button>
+            <button type="button" class="round" data-step="1" aria-label="Next project">→</button>
+          </div>
 
-          <!-- ORO AI -->
-          <article class="card" style="--hue: 200">
-            <div class="card__text">
-              <div class="card__meta">
-                <span class="tag">Client · Oro AI</span>
-                <span class="mono">02 / 05</span>
-              </div>
-              <h3 class="card__title">Oro AI · Interview module</h3>
-              <p class="card__tagline">AI interview practice, and help during the real one.</p>
-              <p class="card__body">
-                Oro AI is a US job-search platform. I built its Interview module end to end: mock
-                interviews tailored to the role with feedback after every answer, a live co-pilot that
-                suggests answers during a real interview, and a history of past sessions with transcripts
-                and code.
-              </p>
-              <ul class="card__points">
-                <li>Practice, live co-pilot and history as one module</li>
-                <li>Real-time UI that keeps pace with a live conversation</li>
-              </ul>
-              <a class="link-arrow" href="https://www.oroai.co/" target="_blank" rel="noopener">oroai.co <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="card__visual" aria-hidden="true">
-              <div class="viz viz--chat">
-                <div class="viz__head"><span>Mock interview · Frontend</span><span class="live"><b></b>live</span></div>
-                <div class="msg msg--q">Walk me through how you'd debug a slow React page.</div>
-                <div class="msg msg--a">
-                  <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Selected work, five projects. Use the left and right arrow keys to change project.">
+            <!-- SURFACEMAP -->
+            <article class="card" id="surfacemap" style="--hue: 280" data-n="01">
+              <div class="card__in">
+              <div class="card__text">
+                <div class="card__meta">
+                  <span class="tag">Client · CC Marketing Group</span>
+                  <span class="mono">01 / 05</span>
                 </div>
-                <div class="copilot"><span class="mono">co-pilot</span><span class="typing">Start with the Profiler, then check re-renders…</span></div>
-                <div class="feedback">
-                  <div><span>Structure</span><b style="--w: 82%"></b></div>
-                  <div><span>Depth</span><b style="--w: 64%"></b></div>
-                  <div><span>Clarity</span><b style="--w: 90%"></b></div>
+                <h3 class="card__title">Surfacemap</h3>
+                <p class="card__tagline">Brand perception across four LLMs, for agencies.</p>
+                <p class="card__body">
+                  Each analysis sends 20 questions to four models, 80 calls per run, and scores every
+                  model from 0 to 100. I was the sole engineer, and I designed how the data is shown:
+                  a heatmap of each model by funnel stage, a treemap of the sources models cite, and a
+                  timeline of how standing drifts.
+                </p>
+                <ul class="card__points">
+                  <li>Runs execute as durable background workflows that retry when stuck</li>
+                  <li>Reworked scoring when hallucinating models gave near-identical results</li>
+                </ul>
+                <p class="card__aside">I built the same for India as my own product: <a class="ul ul--on" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in</a></p>
+                <div class="card__links"><a class="btn btn--ghost btn--visit" href="https://surfacemap.cc" target="_blank" rel="noopener" aria-label="View website: Surfacemap">View website <span class="btn__ico" aria-hidden="true">↗</span></a></div>
+              </div>
+              <div class="card__demo">
+                <div class="demo demo--heat">
+                  <div class="demo__head"><span>Model × stage</span><span class="mono">sample data</span></div>
+                  <div class="heat" role="group" aria-label="Heatmap of model by funnel stage, sample data" data-nodrag>
+                    <span></span><b data-c="0">Aware</b><b data-c="1">Consider</b><b data-c="2">Decide</b><b data-c="3">Value</b>
+                    <b data-r="0">GPT</b>
+                    <button type="button" style="--v: .9" aria-label="GPT, Aware: 90 of 100"></button>
+                    <button type="button" style="--v: .7" aria-label="GPT, Consider: 70 of 100"></button>
+                    <button type="button" style="--v: .55" aria-label="GPT, Decide: 55 of 100"></button>
+                    <button type="button" style="--v: .4" aria-label="GPT, Value: 40 of 100"></button>
+                    <b data-r="1">Claude</b>
+                    <button type="button" style="--v: .75" aria-label="Claude, Aware: 75 of 100"></button>
+                    <button type="button" style="--v: .8" aria-label="Claude, Consider: 80 of 100"></button>
+                    <button type="button" style="--v: .6" aria-label="Claude, Decide: 60 of 100"></button>
+                    <button type="button" style="--v: .5" aria-label="Claude, Value: 50 of 100"></button>
+                    <b data-r="2">Gemini</b>
+                    <button type="button" style="--v: .5" aria-label="Gemini, Aware: 50 of 100"></button>
+                    <button type="button" style="--v: .45" aria-label="Gemini, Consider: 45 of 100"></button>
+                    <button type="button" style="--v: .7" aria-label="Gemini, Decide: 70 of 100"></button>
+                    <button type="button" style="--v: .3" aria-label="Gemini, Value: 30 of 100"></button>
+                    <b data-r="3">Perplx</b>
+                    <button type="button" style="--v: .65" aria-label="Perplexity, Aware: 65 of 100"></button>
+                    <button type="button" style="--v: .35" aria-label="Perplexity, Consider: 35 of 100"></button>
+                    <button type="button" style="--v: .5" aria-label="Perplexity, Decide: 50 of 100"></button>
+                    <button type="button" style="--v: .85" aria-label="Perplexity, Value: 85 of 100"></button>
+                  </div>
+                  <div class="read" aria-hidden="true">
+                    <span class="read__label mono">Select a cell</span>
+                    <span class="read__bar"><i></i></span>
+                    <span class="read__num mono"><b>00</b> / 100</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
+              </div>
+            </article>
 
-          <!-- RATEGATE -->
-          <article class="card" style="--hue: 32">
-            <div class="card__text">
-              <div class="card__meta">
-                <span class="tag">Client · CC Marketing Group</span>
-                <span class="mono">03 / 05</span>
+            <!-- ORO AI -->
+            <article class="card" id="oro-ai" style="--hue: 200" data-n="02">
+              <div class="card__in">
+              <div class="card__text">
+                <div class="card__meta">
+                  <span class="tag">Client · Oro AI</span>
+                  <span class="mono">02 / 05</span>
+                </div>
+                <h3 class="card__title">Oro AI · Interview module</h3>
+                <p class="card__tagline">AI interview practice, and help during the real one.</p>
+                <p class="card__body">
+                  Oro AI is a US job-search platform. I built its Interview module end to end: mock
+                  interviews tailored to the role with feedback after every answer, a live co-pilot that
+                  suggests answers during a real interview, and a history of past sessions with transcripts
+                  and code.
+                </p>
+                <ul class="card__points">
+                  <li>Practice, live co-pilot and history as one module</li>
+                  <li>Real-time UI that keeps pace with a live conversation</li>
+                </ul>
+                <div class="card__links"><a class="btn btn--ghost btn--visit" href="https://www.oroai.co/" target="_blank" rel="noopener" aria-label="View website: Oro AI">View website <span class="btn__ico" aria-hidden="true">↗</span></a></div>
               </div>
-              <h3 class="card__title">Rategate</h3>
-              <p class="card__tagline">A QR code on the table, a review on Google.</p>
-              <p class="card__body">
-                Restaurants onboard themselves and get a QR code for each location. Diners scan it and
-                go through a five-step flow: low ratings are routed to private feedback, and happy
-                diners can publish their review straight to Google and Facebook.
-              </p>
-              <ul class="card__points">
-                <li>Publishing through the Google Business Profile and Facebook Graph APIs</li>
-                <li>Tiered plans with Stripe billing</li>
-              </ul>
-              <a class="link-arrow" href="https://reviews.rategate.cc" target="_blank" rel="noopener">reviews.rategate.cc <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="card__visual" aria-hidden="true">
-              <div class="viz viz--phone">
-                <div class="qr"></div>
-                <div class="phone">
-                  <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-                  <p>How was dinner?</p>
-                  <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-                  <div class="share"><span>Google</span><span>Facebook</span></div>
+              <div class="card__demo">
+                <div class="demo demo--chat">
+                  <div class="demo__head"><span>Mock interview · Frontend <span class="live"><b></b>live</span></span><span class="mono">sample data</span></div>
+                  <p class="msg msg--q">Walk me through how you'd debug a slow React page.</p>
+                  <div class="msg msg--a" aria-hidden="true">
+                    <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <p class="copilot"><span class="mono">co-pilot</span><span class="copilot__text" data-text="Start with the Profiler, then check re-renders…">Start with the Profiler, then check re-renders…</span></p>
+                  <div class="feedback">
+                    <div><span>Structure</span><i><b style="--w: .82"></b></i></div>
+                    <div><span>Depth</span><i><b style="--w: .64"></b></i></div>
+                    <div><span>Clarity</span><i><b style="--w: .9"></b></i></div>
+                  </div>
+                  <button type="button" class="btn btn--line chat__play"><span class="btn__ico" aria-hidden="true">▶</span> <span class="chat__lbl">Play answer</span></button>
                 </div>
               </div>
-            </div>
-          </article>
+              </div>
+            </article>
 
-          <!-- AWAYME -->
-          <article class="card" style="--hue: 150">
-            <div class="card__text">
-              <div class="card__meta">
-                <span class="tag">Client · CC Marketing Group</span>
-                <span class="mono">04 / 05</span>
+            <!-- RATEGATE -->
+            <article class="card" id="rategate" style="--hue: 32" data-n="03">
+              <div class="card__in">
+              <div class="card__text">
+                <div class="card__meta">
+                  <span class="tag">Client · CC Marketing Group</span>
+                  <span class="mono">03 / 05</span>
+                </div>
+                <h3 class="card__title">Rategate</h3>
+                <p class="card__tagline">A QR code on the table, a review on Google.</p>
+                <p class="card__body">
+                  Restaurants onboard themselves and get a QR code for each location. Diners scan it and
+                  go through a five-step flow: low ratings are routed to private feedback, and happy
+                  diners can publish their review straight to Google and Facebook.
+                </p>
+                <ul class="card__points">
+                  <li>Publishing through the Google Business Profile and Facebook Graph APIs</li>
+                  <li>Tiered plans with Stripe billing</li>
+                </ul>
+                <div class="card__links"><a class="btn btn--ghost btn--visit" href="https://reviews.rategate.cc" target="_blank" rel="noopener" aria-label="View website: Rategate">View website <span class="btn__ico" aria-hidden="true">↗</span></a></div>
               </div>
-              <h3 class="card__title">Awayme</h3>
-              <p class="card__tagline">A busy calendar builds credibility.</p>
-              <p class="card__body">
-                Freelancers share booking links with clients. Awayme fills their Google or Outlook
-                calendar with placeholder events at a density they choose, so they never look idle.
-                I caught a time-zone bug before launch by having a tester in India book against my
-                Canadian calendar, and added per-user time zones.
-              </p>
-              <ul class="card__points">
-                <li>Google Calendar and Microsoft Graph integrations with OAuth</li>
-                <li>Free and paid plans with configurable range and density</li>
-              </ul>
-              <a class="link-arrow" href="https://awayme.app" target="_blank" rel="noopener">awayme.app <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="card__visual" aria-hidden="true">
-              <div class="viz viz--cal">
-                <div class="viz__head"><span>This week</span><span class="mono">density <b class="count" data-to="60">60</b>%</span></div>
-                <div class="cal">
-                  <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b>
-                  <i class="e" style="--r:1/3"></i><i></i><i class="e" style="--r:2/4"></i><i></i><i class="e" style="--r:1/2"></i>
-                  <i></i><i class="e" style="--r:3/5"></i><i></i><i class="e" style="--r:1/4"></i><i></i>
-                  <i class="e" style="--r:4/6"></i><i></i><i class="e" style="--r:5/7"></i><i></i><i class="e" style="--r:3/6"></i>
+              <div class="card__demo">
+                <div class="demo demo--rate">
+                  <div class="demo__head"><span>Review flow</span><span class="mono">sample data</span></div>
+                  <div class="rate">
+                    <div class="phone">
+                      <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+                      <p class="phone__q">How was dinner?</p>
+                      <div class="stars" role="group" aria-label="Rate dinner from 1 to 5 stars" data-nodrag>
+                        <button type="button" aria-label="1 star" aria-pressed="false">★</button>
+                        <button type="button" aria-label="2 stars" aria-pressed="false">★</button>
+                        <button type="button" aria-label="3 stars" aria-pressed="false">★</button>
+                        <button type="button" aria-label="4 stars" aria-pressed="false">★</button>
+                        <button type="button" aria-label="5 stars" aria-pressed="false">★</button>
+                      </div>
+                      <p class="phone__hint mono">Tap a rating</p>
+                    </div>
+                    <ol class="route" aria-live="polite">
+                      <li class="route__node is-on"><span class="mono">01</span>QR scan</li>
+                      <li class="route__node" data-node="rating"><span class="mono">02</span>Rating</li>
+                      <li class="route__split">
+                        <span class="route__lane" data-lane="low"><span class="mono">1 to 3</span>Private feedback</span>
+                        <span class="route__lane" data-lane="high"><span class="mono">4 to 5</span>Google · Facebook</span>
+                      </li>
+                    </ol>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-          <!-- PHARMATRACK -->
-          <article class="card" style="--hue: 340">
-            <div class="card__text">
-              <div class="card__meta">
-                <span class="tag">Capstone · 1 week</span>
-                <span class="mono">05 / 05</span>
               </div>
-              <h3 class="card__title">PharmaTrack</h3>
-              <p class="card__tagline">Medicine inventory for the corner pharmacy.</p>
-              <p class="card__body">
-                An inventory management system for local shopkeepers who sell medicines. They create an
-                account, manage products and stock, track orders, keep supplier details and control user
-                roles. My capstone project, built in one week in Next.js.
-              </p>
-              <ul class="card__points">
-                <li>Products, orders, suppliers and roles in one app</li>
-                <li>Next.js, TypeScript, Tailwind and MongoDB</li>
-              </ul>
-              <div class="card__links">
-                <a class="link-arrow" href="https://pharma-track-five.vercel.app/" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow" href="https://github.com/shreynpatel23/PharmaTrack" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <div class="card__visual" aria-hidden="true">
-              <div class="viz viz--stock">
-                <div class="viz__head"><span>Inventory</span><span class="mono">sample data</span></div>
-                <div class="stock">
-                  <div class="stock__row"><span>Paracetamol 500</span><i style="--w: 82%"></i><b>164</b></div>
-                  <div class="stock__row"><span>Amoxicillin 250</span><i style="--w: 46%"></i><b>92</b></div>
-                  <div class="stock__row is-low"><span>Cetirizine 10</span><i style="--w: 12%"></i><b>24</b><em>Low</em></div>
-                  <div class="stock__row"><span>ORS sachet</span><i style="--w: 64%"></i><b>128</b></div>
-                  <div class="stock__row is-low"><span>Insulin pen</span><i style="--w: 8%"></i><b>6</b><em>Low</em></div>
+            </article>
+
+            <!-- AWAYME -->
+            <article class="card" id="awayme" style="--hue: 150" data-n="04">
+              <div class="card__in">
+              <div class="card__text">
+                <div class="card__meta">
+                  <span class="tag">Client · CC Marketing Group</span>
+                  <span class="mono">04 / 05</span>
                 </div>
-                <div class="chips"><span>Products</span><span>Orders</span><span>Suppliers</span><span>Roles</span></div>
+                <h3 class="card__title">Awayme</h3>
+                <p class="card__tagline">A busy calendar builds credibility.</p>
+                <p class="card__body">
+                  Freelancers share booking links with clients. Awayme fills their Google or Outlook
+                  calendar with placeholder events at a density they choose, so they never look idle.
+                  I caught a time-zone bug before launch by having a tester in India book against my
+                  Canadian calendar, and added per-user time zones.
+                </p>
+                <ul class="card__points">
+                  <li>Google Calendar and Microsoft Graph integrations with OAuth</li>
+                  <li>Free and paid plans with configurable range and density</li>
+                </ul>
+                <div class="card__links"><a class="btn btn--ghost btn--visit" href="https://awayme.app" target="_blank" rel="noopener" aria-label="View website: Awayme">View website <span class="btn__ico" aria-hidden="true">↗</span></a></div>
               </div>
-            </div>
-          </article>
+              <div class="card__demo">
+                <div class="demo demo--cal">
+                  <div class="demo__head"><span>This week</span><span class="mono">sample data</span></div>
+                  <div class="cal" aria-hidden="true">
+                    <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b>
+                    <i class="e"></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i>
+                    <i class="e"></i><i class="e"></i><i class="e"></i><i></i><i></i>
+                    <i></i><i class="e"></i><i></i><i class="e"></i><i class="e"></i>
+                    <i class="e"></i><i></i><i class="e"></i><i class="e"></i><i></i>
+                    <i class="e"></i><i class="e"></i><i></i><i></i><i class="e"></i>
+                    <i></i><i></i><i class="e"></i><i class="e"></i><i></i>
+                  </div>
+                  <label class="range" data-nodrag>
+                    <span class="mono">Density</span>
+                    <input type="range" min="0" max="100" step="10" value="60" />
+                    <output class="mono">60%</output>
+                  </label>
+                </div>
+              </div>
+              </div>
+            </article>
+
+            <!-- PHARMATRACK -->
+            <article class="card" id="pharmatrack" style="--hue: 340" data-n="05">
+              <div class="card__in">
+              <div class="card__text">
+                <div class="card__meta">
+                  <span class="tag">Capstone · 1 week</span>
+                  <span class="mono">05 / 05</span>
+                </div>
+                <h3 class="card__title">PharmaTrack</h3>
+                <p class="card__tagline">Medicine inventory for the corner pharmacy.</p>
+                <p class="card__body">
+                  An inventory management system for local shopkeepers who sell medicines. They create an
+                  account, manage products and stock, track orders, keep supplier details and control user
+                  roles. My capstone project, built in one week in Next.js.
+                </p>
+                <ul class="card__points">
+                  <li>Products, orders, suppliers and roles in one app</li>
+                  <li>Next.js, TypeScript, Tailwind and MongoDB</li>
+                </ul>
+                <div class="card__links">
+                  <a class="btn btn--ghost btn--visit" href="https://pharma-track-five.vercel.app/" target="_blank" rel="noopener" aria-label="View website: PharmaTrack">View website <span class="btn__ico" aria-hidden="true">↗</span></a>
+                  <a class="btn btn--ghost btn--visit" href="https://github.com/shreynpatel23/PharmaTrack" target="_blank" rel="noopener" aria-label="View on GitHub: PharmaTrack">View on GitHub <span class="btn__ico" aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="card__demo">
+                <div class="demo demo--stock">
+                  <div class="demo__head"><span>Inventory</span><span class="mono">sample data</span></div>
+                  <ul class="stock" data-nodrag>
+                    <li class="stock__row" data-qty="164"><span class="stock__name">Paracetamol 500</span><em>Low</em><b>164</b><button type="button" aria-label="Remove 10, Paracetamol 500">−</button><button type="button" aria-label="Add 10, Paracetamol 500">+</button><i><u style="--w: .82"></u></i></li>
+                    <li class="stock__row" data-qty="92"><span class="stock__name">Amoxicillin 250</span><em>Low</em><b>92</b><button type="button" aria-label="Remove 10, Amoxicillin 250">−</button><button type="button" aria-label="Add 10, Amoxicillin 250">+</button><i><u style="--w: .46"></u></i></li>
+                    <li class="stock__row is-low" data-qty="24"><span class="stock__name">Cetirizine 10</span><em>Low</em><b>24</b><button type="button" aria-label="Remove 10, Cetirizine 10">−</button><button type="button" aria-label="Add 10, Cetirizine 10">+</button><i><u style="--w: .12"></u></i></li>
+                    <li class="stock__row" data-qty="128"><span class="stock__name">ORS sachet</span><em>Low</em><b>128</b><button type="button" aria-label="Remove 10, ORS sachet">−</button><button type="button" aria-label="Add 10, ORS sachet">+</button><i><u style="--w: .64"></u></i></li>
+                    <li class="stock__row is-low" data-qty="6"><span class="stock__name">Insulin pen</span><em>Low</em><b>6</b><button type="button" aria-label="Remove 10, Insulin pen">−</button><button type="button" aria-label="Add 10, Insulin pen">+</button><i><u style="--w: .03"></u></i></li>
+                  </ul>
+                  <div class="chips"><span>Products</span><span>Orders</span><span>Suppliers</span><span>Roles</span></div>
+                </div>
+              </div>
+              </div>
+            </article>
+          </div>
+          <p class="pick__hint mono">Scroll, swipe, or use the arrow keys</p>
+        </div>
         </div>
       </section>
 
       <!-- APPROACH / AI WORKFLOW -->
       <section class="approach" id="approach">
-        <header class="section-head">
+        <header class="wrap head">
           <p class="kicker">02 · How my team ships</p>
-          <h2 class="section-title split-lines">I turned our engineering process into agents.</h2>
-          <p class="section-sub reveal-up">
+          <h2 class="title">I turned our engineering process into agents.</h2>
+          <p class="sub">
             At Oro Money I designed the Claude-based agent workflow the whole engineering team now uses.
             We brought in TDD by writing evals first, so every agent works against a clear bar before any UI exists.
           </p>
         </header>
 
-        <ol class="pipeline">
-          <li class="node">
-            <span class="node__n mono">01</span>
-            <span class="node__link" aria-hidden="true"></span>
-            <h3>Test agent</h3>
-            <p>Reads the Linear ticket and acceptance criteria, studies the current system, and writes the evals and test cases first.</p>
-          </li>
-          <li class="node">
-            <span class="node__n mono">02</span>
-            <span class="node__link" aria-hidden="true"></span>
-            <h3>Figma agent</h3>
-            <p>Takes a Figma link, reuses existing components where they fit, and builds the UI with placeholder data.</p>
-          </li>
-          <li class="node">
-            <span class="node__n mono">03</span>
-            <h3>API agent</h3>
-            <p>Wires up the real APIs and runs the evals from step one against them.</p>
-          </li>
-        </ol>
-        <div class="loop">
-          <div class="loop__text">
-            <div>
-              <p class="kicker">Same idea, my own product</p>
-              <h3 class="loop__title reveal-up">PromptSight is built by an agent team I designed.</h3>
-            </div>
-            <div>
-              <p class="loop__body reveal-up">
-                An architect agent plans and splits the work. A QA agent writes failing tests first. A
-                developer agent builds each task in its own worktree. Three reviewers check the tests,
-                the UI against the design, and the code, in parallel, and nothing merges until all of
-                them pass. Failures go back to the same developer; after three rounds, they come to me.
-              </p>
-              <p class="loop__proof reveal-up"><b>40</b> pull requests shipped in four weeks</p>
-              <a class="link-arrow reveal-up" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <ol class="flow" aria-label="How a PromptSight task moves through the agent team">
-            <li class="flow__stage">
-              <span class="flow__n mono">01</span>
-              <b>Spec</b>
-              <small>Architect agent plans, splits the task and asks me every open question up front</small>
+        <div class="wrap">
+          <ol class="pipeline">
+            <li class="node">
+              <span class="node__n mono">01</span>
+              <h3>Test agent</h3>
+              <p>Reads the Linear ticket and acceptance criteria, studies the current system, and writes the evals and test cases first.</p>
             </li>
-            <li class="flow__stage">
-              <span class="flow__n mono">02</span>
-              <b>Tests first</b>
-              <small>QA agent writes failing tests from the spec</small>
+            <li class="node">
+              <span class="node__n mono">02</span>
+              <h3>Figma agent</h3>
+              <p>Takes a Figma link, reuses existing components where they fit, and builds the UI with placeholder data.</p>
             </li>
-            <li class="flow__stage flow__stage--build">
-              <span class="flow__n mono">03</span>
-              <b>Build</b>
-              <small>Developer agent, in its own worktree and database branch</small>
-            </li>
-            <li class="flow__stage flow__stage--review">
-              <span class="flow__n mono">04</span>
-              <b>Review ×3</b>
-              <span class="flow__chips"><i>Tests</i><i>UI vs design</i><i>Code</i></span>
-              <span class="flow__status mono"><em class="is-fail">1 finding</em><em class="is-pass">all pass</em></span>
-            </li>
-            <li class="flow__stage flow__stage--merge">
-              <span class="flow__n mono">05</span>
-              <b>Merge</b>
-              <small>Into the release branch; I approve what reaches main</small>
-            </li>
-            <li class="flow__return" aria-label="Fix loop: findings go back to the developer, up to 3 rounds, then to me">
-              <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M70 1 C70 20, 50 20, 50 1" />
-              </svg>
-              <span class="mono">↺ fix · up to 3 rounds, then me</span>
+            <li class="node">
+              <span class="node__n mono">03</span>
+              <h3>API agent</h3>
+              <p>Wires up the real APIs and runs the evals from step one against them.</p>
             </li>
           </ol>
+          <div class="loop">
+            <div class="loop__text">
+              <div>
+                <p class="kicker">Same idea, my own product</p>
+                <h3 class="loop__title">PromptSight is built by an agent team I designed.</h3>
+              </div>
+              <div>
+                <p class="loop__body">
+                  An architect agent plans and splits the work. A QA agent writes failing tests first. A
+                  developer agent builds each task in its own worktree. Three reviewers check the tests,
+                  the UI against the design, and the code, in parallel, and nothing merges until all of
+                  them pass. Failures go back to the same developer; after three rounds, they come to me.
+                </p>
+                <p class="loop__proof"><b>40</b> pull requests shipped in four weeks</p>
+                <a class="link" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <div class="run">
+              <button type="button" class="btn btn--accent run__btn"><span class="btn__ico" aria-hidden="true">▶</span> <span class="run__lbl">Run a task</span></button>
+              <p class="run__status mono" aria-live="polite">idle</p>
+            </div>
+            <ol class="flow" aria-label="How a PromptSight task moves through the agent team">
+              <li class="flow__stage">
+                <span class="flow__n mono">01</span>
+                <b>Spec</b>
+                <small>Architect agent plans, splits the task and asks me every open question up front</small>
+              </li>
+              <li class="flow__stage">
+                <span class="flow__n mono">02</span>
+                <b>Tests first</b>
+                <small>QA agent writes failing tests from the spec</small>
+              </li>
+              <li class="flow__stage flow__stage--build">
+                <span class="flow__n mono">03</span>
+                <b>Build</b>
+                <small>Developer agent, in its own worktree and database branch</small>
+              </li>
+              <li class="flow__stage flow__stage--review">
+                <span class="flow__n mono">04</span>
+                <b>Review ×3</b>
+                <span class="flow__chips"><i>Tests</i><i>UI vs design</i><i>Code</i></span>
+                <span class="flow__status mono"><em class="is-fail">1 finding</em><em class="is-pass">all pass</em></span>
+              </li>
+              <li class="flow__stage flow__stage--merge">
+                <span class="flow__n mono">05</span>
+                <b>Merge</b>
+                <small>Into the release branch; I approve what reaches main</small>
+              </li>
+              <li class="flow__return" aria-label="Fix loop: findings go back to the developer, up to 3 rounds, then to me">
+                <span class="mono"><span class="flow__spin" aria-hidden="true">↺</span> fix · up to 3 rounds, then me</span>
+              </li>
+            </ol>
+          </div>
+          <p class="pull">“The lesson: with agents, tests matter more than ever. You need to know when to stop them.”</p>
         </div>
-        <p class="pull reveal-up">
-          <span class="serif">“</span>The lesson: with agents, tests matter more than ever. You need to know when to stop them.<span class="serif">”</span>
-        </p>
       </section>
 
       <!-- EXPERIENCE -->
       <section class="experience" id="experience">
-        <header class="section-head">
+        <div class="track">
+        <div class="pin">
+        <header class="wrap head">
           <p class="kicker">03 · Experience</p>
-          <h2 class="section-title split-lines">From first frontend hire to engineering manager.</h2>
+          <h2 class="title">From first frontend hire to engineering manager.</h2>
         </header>
 
-        <div class="timeline">
-          <div class="timeline__line" aria-hidden="true"><span></span></div>
-
-          <article class="role">
-            <p class="role__when mono">2025 · now</p>
-            <div>
-              <h3 class="role__title">Engineering Manager <span>at Oro Money</span></h3>
-              <p class="role__sub">Senior Frontend Engineer from 07/2025, promoted to EM in 04/2026 · Gandhinagar</p>
-              <ul>
-                <li>Lead 18 engineers across frontend, backend, mobile and DevOps.</li>
-                <li>Merged three admin apps into one Next.js and TypeScript app in two weeks.</li>
-                <li>Built Ringmaster, a calling platform for 120 callers over 8M+ leads, with live call events from telephony webhooks pushed to each caller's screen.</li>
-                <li>Owned all Oro frontend before the promotion: five web apps and four websites.</li>
-                <li>Awards: High Flyer (March 2026) and Rising Star (June 2026).</li>
-              </ul>
+        <div class="wrap scrub">
+          <div class="scrub__bar">
+            <button type="button" class="round" data-step="-1" aria-label="Earlier role">←</button>
+            <div class="scrub__track">
+              <input type="range" min="0" max="5" step="0.01" value="0" aria-label="Role, earliest to latest" />
+              <ol class="scrub__ticks"></ol>
             </div>
-          </article>
+            <button type="button" class="round" data-step="1" aria-label="Later role">→</button>
+          </div>
 
-          <article class="role">
-            <p class="role__when mono">2024 · 2026</p>
-            <div>
-              <h3 class="role__title">Senior Full-Stack Developer <span>at CC Marketing Group</span></h3>
-              <p class="role__sub">Contract · Toronto, remote</p>
-              <ul>
-                <li>Sole engineer on Surfacemap, Rategate and Awayme: Next.js, MongoDB, Stripe and Upstash on Vercel.</li>
-                <li>Started as a capstone where I led a team of four, then became a paid contract.</li>
-              </ul>
-            </div>
-          </article>
+          <div class="scrub__stage">
+            <article class="role">
+              <p class="role__when">2025 · now</p>
+              <div class="role__what">
+                <h3 class="role__title">Engineering Manager <span>at Oro Money</span></h3>
+                <p class="role__sub">Senior Frontend Engineer from 07/2025, promoted to EM in 04/2026 · Gandhinagar</p>
+                <ul>
+                  <li>Lead 18 engineers across frontend, backend, mobile and DevOps.</li>
+                  <li>Merged three admin apps into one Next.js and TypeScript app in two weeks.</li>
+                  <li>Built Ringmaster, a calling platform for 120 callers over 8M+ leads, with live call events from telephony webhooks pushed to each caller's screen.</li>
+                  <li>Owned all Oro frontend before the promotion: five web apps and four websites.</li>
+                  <li>Awards: High Flyer (March 2026) and Rising Star (June 2026).</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role">
-            <p class="role__when mono">2024</p>
-            <div>
-              <h3 class="role__title">Application Developer <span>at Humber Research &amp; Innovation</span></h3>
-              <p class="role__sub">Contract · Toronto</p>
-              <ul>
-                <li>Led frontend for a LEGO smart-city research platform; designed and built the site in two weeks, with live car tracking over WebSockets.</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role">
+              <p class="role__when">2024 · 2026</p>
+              <div class="role__what">
+                <h3 class="role__title">Senior Full-Stack Developer <span>at CC Marketing Group</span></h3>
+                <p class="role__sub">Contract · Toronto, remote</p>
+                <ul>
+                  <li>Sole engineer on Surfacemap, Rategate and Awayme: Next.js, MongoDB, Stripe and Upstash on Vercel.</li>
+                  <li>Started as a capstone where I led a team of four, then became a paid contract.</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role">
-            <p class="role__when mono">2022 · 2023</p>
-            <div>
-              <h3 class="role__title">Senior Frontend Developer <span>at Oro Money</span></h3>
-              <p class="role__sub">Chennai · one of the first in-house tech hires</p>
-              <ul>
-                <li>Migrated the loan ledger app from Vue to React and TypeScript and built the component library later apps reused.</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role">
+              <p class="role__when">2024</p>
+              <div class="role__what">
+                <h3 class="role__title">Application Developer <span>at Humber Research &amp; Innovation</span></h3>
+                <p class="role__sub">Contract · Toronto</p>
+                <ul>
+                  <li>Led frontend for a LEGO smart-city research platform; designed and built the site in two weeks, with live car tracking over WebSockets.</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role">
-            <p class="role__when mono">2019 · 2022</p>
-            <div>
-              <h3 class="role__title">Frontend Engineer, SD1 to SD2 <span>at Zoop.one</span></h3>
-              <p class="role__sub">Employee #5 and first frontend engineer</p>
-              <ul>
-                <li>Moved the customer and admin portals from Angular to React, learning React on the job; the admin served 200+ companies.</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role">
+              <p class="role__when">2022 · 2023</p>
+              <div class="role__what">
+                <h3 class="role__title">Senior Frontend Developer <span>at Oro Money</span></h3>
+                <p class="role__sub">Chennai · one of the first in-house tech hires</p>
+                <ul>
+                  <li>Migrated the loan ledger app from Vue to React and TypeScript and built the component library later apps reused.</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role role--compact">
-            <p class="role__when mono">2018 · 2019</p>
-            <div>
-              <h3 class="role__title">Frontend Contractor <span>at life.ai</span> · Junior Frontend Engineer <span>at Orcaso</span></h3>
-              <p class="role__sub">Built and published an open-source Angular component library on npm.</p>
-            </div>
-          </article>
+            <article class="role">
+              <p class="role__when">2019 · 2022</p>
+              <div class="role__what">
+                <h3 class="role__title">Frontend Engineer, SD1 to SD2 <span>at Zoop.one</span></h3>
+                <p class="role__sub">Employee #5 and first frontend engineer</p>
+                <ul>
+                  <li>Moved the customer and admin portals from Angular to React, learning React on the job; the admin served 200+ companies.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="role role--compact">
+              <p class="role__when">2018 · 2019</p>
+              <div class="role__what">
+                <h3 class="role__title">Frontend Contractor <span>at life.ai</span> · Junior Frontend Engineer <span>at Orcaso</span></h3>
+                <p class="role__sub">Built and published an open-source Angular component library on npm.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        </div>
         </div>
       </section>
 
       <!-- EARLIER -->
       <section class="earlier">
-        <header class="section-head section-head--row">
+        <div class="wrap listing">
           <p class="kicker">04 · Open source</p>
-        </header>
-        <ul class="rows">
-          <li class="row">
-            <a href="https://www.npmjs.com/package/@lifeai/la-ngx-library" target="_blank" rel="noopener">
-              <span class="row__name">@lifeai/la-ngx-library</span>
-              <span class="row__desc">Angular component library on npm · maintainer</span>
-              <span class="row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="row">
-            <a href="https://github.com/shreynpatel23" target="_blank" rel="noopener">
-              <span class="row__name">GitHub</span>
-              <span class="row__desc">Everything else, including experiments and older work</span>
-              <span class="row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
+          <ul class="rows">
+            <li class="row">
+              <a href="https://www.npmjs.com/package/@lifeai/la-ngx-library" target="_blank" rel="noopener">
+                <span class="row__name">@lifeai/la-ngx-library</span>
+                <span class="row__desc">Angular component library on npm · maintainer</span>
+                <span class="row__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="row">
+              <a href="https://github.com/shreynpatel23" target="_blank" rel="noopener">
+                <span class="row__name">GitHub</span>
+                <span class="row__desc">Everything else, including experiments and older work</span>
+                <span class="row__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <!-- STACK -->
       <section class="stack-list" id="stack">
-        <header class="section-head section-head--row">
+        <div class="wrap listing">
           <p class="kicker">05 · Stack</p>
-        </header>
-        <dl class="skills">
-          <div class="skills__row">
-            <dt class="mono">Frontend</dt>
-            <dd>React, Next.js, TypeScript, Tailwind CSS, Redux, Material UI</dd>
-          </div>
-          <div class="skills__row">
-            <dt class="mono">Backend</dt>
-            <dd>Node.js, Express, PostgreSQL, MongoDB, REST APIs, Stripe</dd>
-          </div>
-          <div class="skills__row">
-            <dt class="mono">AI</dt>
-            <dd>Claude, GPT, Gemini and Perplexity APIs; agent and skill design</dd>
-          </div>
-          <div class="skills__row">
-            <dt class="mono">Testing &amp; delivery</dt>
-            <dd>Jest, React Testing Library, GitHub Actions, Vercel</dd>
-          </div>
-        </dl>
+          <dl class="skills">
+            <div class="skills__row">
+              <dt class="mono">Frontend</dt>
+              <dd>React, Next.js, TypeScript, Tailwind CSS, Redux, Material UI</dd>
+            </div>
+            <div class="skills__row">
+              <dt class="mono">Backend</dt>
+              <dd>Node.js, Express, PostgreSQL, MongoDB, REST APIs, Stripe</dd>
+            </div>
+            <div class="skills__row">
+              <dt class="mono">AI</dt>
+              <dd>Claude, GPT, Gemini and Perplexity APIs; agent and skill design</dd>
+            </div>
+            <div class="skills__row">
+              <dt class="mono">Testing &amp; delivery</dt>
+              <dd>Jest, React Testing Library, GitHub Actions, Vercel</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <!-- CONTACT -->
       <section class="contact" id="contact">
-        <p class="kicker">06 · Contact</p>
-        <h2 class="contact__title split-lines">Building something? <em class="serif">Let's talk.</em></h2>
-        <a href="mailto:shreynpatel23@gmail.com" class="contact__mail magnetic">shreynpatel23@gmail.com <span aria-hidden="true">→</span></a>
-        <div class="contact__links">
-          <a href="https://www.linkedin.com/in/shrey-patel-573087189/" target="_blank" rel="noopener" class="magnetic">LinkedIn</a>
-          <a href="https://github.com/shreynpatel23" target="_blank" rel="noopener" class="magnetic">GitHub</a>
-          <a href="Shrey_Patel_Resume.pdf" download="Shrey-Patel-Resume.pdf" class="magnetic">Resume (PDF)</a>
+        <div class="wrap">
+          <p class="kicker">06 · Contact</p>
+          <h2 class="contact__title">Building something? <em>Let's talk.</em></h2>
+          <a href="mailto:shreynpatel23@gmail.com" class="contact__mail">shreynpatel23@gmail.com <span aria-hidden="true">→</span></a>
+          <div class="contact__links">
+            <a class="ul" href="https://www.linkedin.com/in/shrey-patel-573087189/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="ul" href="https://github.com/shreynpatel23" target="_blank" rel="noopener">GitHub</a>
+            <a class="ul" href="Shrey_Patel_Resume.pdf" download="Shrey-Patel-Resume.pdf">Resume (PDF)</a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>© <span id="year">2026</span> Shrey Patel</span>
-      <span class="mono">Gandhinagar, India · <span id="clock">IST</span></span>
-      <span>Hand-built with HTML, CSS and GSAP</span>
+      <div class="wrap footer__in">
+        <span>© <span id="year">2026</span> Shrey Patel</span>
+        <span class="mono">Gandhinagar, India · <span id="clock">IST</span></span>
+        <span>Hand-built with HTML, CSS and GSAP</span>
+      </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-    <script src="index.js?v=6"></script>
+    <script src="index.js?v=8"></script>
   </body>
 </html>

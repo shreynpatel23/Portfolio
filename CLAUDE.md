@@ -23,17 +23,18 @@ The live portfolio at https://shreynpatel.com. Static HTML, CSS and JS, no build
 
 - Dark theme only. Colours come from the tokens at the top of `styles/styles.css`; do not hard-code new colours without a reason.
 - **Geist only**, with Geist Mono for small labels. No serif or italic accent fonts.
-- Hover and micro-interactions stay subtle: no full fills on hover, no big transforms, magnetic pull capped at 4 px.
+- Hover and micro-interactions stay subtle: no full fills on hover, no big transforms.
 - No logo walls, skill percentage bars, intro loaders or custom cursors.
-- Illustrations in project cards are built in code with sample data, never screenshots of client systems.
+- Demos in project cards are built in code with sample data, never screenshots of client systems.
 
 ## Code rules
 
-- Keep it dependency-free apart from the pinned CDN scripts (GSAP 3.13.0, Lenis 1.3.11). New CDN scripts must use an exact version.
+- Keep it free of JavaScript dependencies. If a CDN script is ever needed, pin an exact version.
 - Content must be readable without JavaScript: anything hidden for an entrance animation is hidden only under `html.js`.
-- Respect `prefers-reduced-motion`: no GSAP or Lenis motion, no running CSS animations.
-- Animate only `transform`, `opacity` and colours. Dim stacked cards with the `--shade` overlay, not `opacity`.
-- **Never set `scroll-behavior: smooth` on `html` while the motion script runs** (see README, Known gotchas). It breaks ScrollTrigger positions after a reload mid-page.
+- Respect `prefers-reduced-motion`: no pinning and no running animations; projects and roles become plain lists.
+- Animate `transform`, `opacity` and colours. Dim the cards behind with `.card__shade`, not the card's own `opacity`.
+- Scroll position is the single source of truth for Projects and Experience. Any control that changes the item must go through `goTo` or `seek` in `pinScroll` (see README, How the motion works).
+- Never block vertical wheel or touch scrolling.
 - Keep the padding and negative margins on reveal masks so glyphs are not cropped.
 - **Bump the `?v=` number** on `styles/styles.css` and `index.js` in `index.html` whenever you change those files.
 - Do not delete the `CNAME` file. Do not delete the legacy files in `images/` without Shrey's OK.
@@ -45,9 +46,9 @@ Run `python3 -m http.server 5173` and check at **1440 px and 375 px** widths:
 1. No console errors.
 2. No horizontal scroll on phones (`document.documentElement.scrollWidth <= innerWidth`).
 3. No clipped text: in particular headings with descenders (g, y, p) and the card illustrations.
-4. Scroll through the project cards: each holds at full brightness, then shrinks and dims as the next one rises.
-5. **Reload test:** scroll to Selected work, reload, and confirm the first card is full size and undimmed.
-6. The top bar hides while scrolling and returns when scrolling stops.
+4. Scroll through Projects and Experience, down and back up: every item appears in order, and stopping anywhere settles on one full item.
+5. **Reload test:** reload in the middle of Projects and of Experience, and confirm the same item is shown.
+6. Swipe, tabs, buttons, arrow keys and the experience slider all land on the right item.
 7. With reduced motion turned on, everything is visible and static.
 
 Animations freeze in a hidden or background browser tab, so test in a visible window.

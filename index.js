@@ -760,7 +760,7 @@
           active = act;
           roles.forEach((r, v) => (r.inert = v !== act));
           ticks.forEach((t, v) => t.classList.toggle("is-on", v === act));
-          input.setAttribute("aria-valuetext", text($(".role__when", roles[act])) + ", " + text($(".role__title", roles[act])));
+          input.setAttribute("aria-valuetext", text($(".role__when", roles[act])) + ", " + text($(".role__title", roles[act])) + ", " + text($(".role__org", roles[act])));
           steps[0].disabled = act === 0;
           steps[1].disabled = act === last;
         }
@@ -774,7 +774,7 @@
       b.tabIndex = -1;
       when.className = "mono";
       when.textContent = text($(".role__when", r));
-      co.textContent = $$(".role__title span", r).map((s) => text(s).replace(/^at /, "")).join(" · ");
+      co.textContent = text($(".role__org", r));
       b.append(when, co);
       li.append(b);
       list.append(li);

@@ -1,6 +1,6 @@
 # shreynpatel.com
 
-Personal portfolio of **Shrey Patel**, Engineering Manager and Senior Frontend Engineer.
+Personal portfolio of **Shrey Patel**, Engineering Manager and Senior Full Stack Engineer.
 
 **Live:** [https://shreynpatel.com](https://shreynpatel.com)
 

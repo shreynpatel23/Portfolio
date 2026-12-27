@@ -238,7 +238,7 @@
       ratingNode.classList.add("is-on");
       lanes.low.classList.toggle("is-on", out === "low");
       lanes.high.classList.toggle("is-on", out === "high");
-      hint.textContent = out === "low" ? "Private feedback" : "Google · Facebook";
+      hint.textContent = out === "low" ? "What went wrong?" : "What did you like?";
       steps.forEach((s, i) => s.classList.toggle("on", i < 3));
       clearTimeout(timer);
       timer = setTimeout(() => steps.forEach((s, i) => s.classList.toggle("on", i < 4)), 500);

@@ -78,19 +78,19 @@
         <div class="wrap">
           <dl class="stats enter" style="--i: 5">
             <div class="stat">
-              <dt>Years shipping</dt>
-              <dd>7+</dd>
+              <dt>Years in software</dt>
+              <dd>8</dd>
             </div>
             <div class="stat">
               <dt>Engineers I lead</dt>
               <dd>18</dd>
             </div>
             <div class="stat">
-              <dt>SaaS shipped solo</dt>
+              <dt>Client products shipped</dt>
               <dd>4</dd>
             </div>
             <div class="stat">
-              <dt>Leads on a platform I built</dt>
+              <dt>Leads on a platform we built</dt>
               <dd>8M+</dd>
             </div>
           </dl>
@@ -101,10 +101,10 @@
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i>
-          <span>Design systems</span><i>✦</i><span>Real-time UI</span><i>✦</i><span>LLM products</span><i>✦</i>
+          <span>Component libraries</span><i>✦</i><span>Real-time UI</span><i>✦</i><span>LLM products</span><i>✦</i>
           <span>Agentic workflows</span><i>✦</i><span>Team leadership</span><i>✦</i>
           <span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i>
-          <span>Design systems</span><i>✦</i><span>Real-time UI</span><i>✦</i><span>LLM products</span><i>✦</i>
+          <span>Component libraries</span><i>✦</i><span>Real-time UI</span><i>✦</i><span>LLM products</span><i>✦</i>
           <span>Agentic workflows</span><i>✦</i><span>Team leadership</span><i>✦</i>
         </div>
       </div>
@@ -115,7 +115,7 @@
           <p class="kicker">01 · Selected work</p>
           <h2 class="title">Products I designed, built and shipped.</h2>
           <p class="sub">
-            Four products built for clients as the sole or lead engineer, and the capstone that started it.
+            Four products built for clients as the sole or lead engineer, and a capstone project.
             The visuals are illustrations I built in code, not screenshots of client systems.
           </p>
         </header>
@@ -153,7 +153,7 @@
                   timeline of how standing drifts.
                 </p>
                 <ul class="card__points">
-                  <li>Runs execute as durable background workflows that retry when stuck</li>
+                  <li>Runs execute as durable background workflows that resume after a failure</li>
                   <li>Reworked scoring when hallucinating models gave near-identical results</li>
                 </ul>
                 <p class="card__aside">I built the same for India as my own product: <a class="ul ul--on" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in</a></p>
@@ -206,7 +206,7 @@
                 <h3 class="card__title">Oro AI · Interview module</h3>
                 <p class="card__tagline">AI interview practice, and help during the real one.</p>
                 <p class="card__body">
-                  Oro AI is a US job-search platform. I built its Interview module end to end: mock
+                  Oro AI is a US interview-prep startup. I built its Interview module end to end: mock
                   interviews tailored to the role with feedback after every answer, a live co-pilot that
                   suggests answers during a real interview, and a history of past sessions with transcripts
                   and code.
@@ -245,14 +245,14 @@
                   <span class="mono">03 / 05</span>
                 </div>
                 <h3 class="card__title">Rategate</h3>
-                <p class="card__tagline">A QR code on the table, a review on Google.</p>
+                <p class="card__tagline">A QR code on the table, a review in five steps.</p>
                 <p class="card__body">
                   Restaurants onboard themselves and get a QR code for each location. Diners scan it and
-                  go through a five-step flow: low ratings are routed to private feedback, and happy
-                  diners can publish their review straight to Google and Facebook.
+                  go through a five-step flow: their details, a star rating, what went wrong or what they
+                  liked, and whether to share the review on the restaurant's public pages.
                 </p>
                 <ul class="card__points">
-                  <li>Publishing through the Google Business Profile and Facebook Graph APIs</li>
+                  <li>Integrated with the Google Business Profile and Facebook Graph APIs</li>
                   <li>Tiered plans with Stripe billing</li>
                 </ul>
                 <div class="card__links"><a class="btn btn--solid btn--visit" href="https://reviews.rategate.cc" target="_blank" rel="noopener" aria-label="View website: Rategate">View website</a></div>
@@ -277,8 +277,8 @@
                       <li class="route__node is-on"><span class="mono">01</span>QR scan</li>
                       <li class="route__node" data-node="rating"><span class="mono">02</span>Rating</li>
                       <li class="route__split">
-                        <span class="route__lane" data-lane="low"><span class="mono">1 to 3</span>Private feedback</span>
-                        <span class="route__lane" data-lane="high"><span class="mono">4 to 5</span>Google · Facebook</span>
+                        <span class="route__lane" data-lane="low"><span class="mono">1 to 3</span>What went wrong?</span>
+                        <span class="route__lane" data-lane="high"><span class="mono">4 to 5</span>What did you like?</span>
                       </li>
                     </ol>
                   </div>
@@ -300,8 +300,8 @@
                 <p class="card__body">
                   Freelancers share booking links with clients. Awayme fills their Google or Outlook
                   calendar with placeholder events at a density they choose, so they never look idle.
-                  I caught a time-zone bug before launch by having a tester in India book against my
-                  Canadian calendar, and added per-user time zones.
+                  I caught a time-zone bug when a friend in India tried it against my Canadian
+                  calendar, and added a time zone for each user.
                 </p>
                 <ul class="card__points">
                   <li>Google Calendar and Microsoft Graph integrations with OAuth</li>
@@ -418,7 +418,7 @@
                   the UI against the design, and the code, in parallel, and nothing merges until all of
                   them pass. Failures go back to the same developer; after three rounds, they come to me.
                 </p>
-                <p class="loop__proof"><b>40</b> pull requests shipped in four weeks</p>
+                <p class="loop__proof"><b>40</b> pull requests shipped in four weeks, and about 3,900 automated unit tests today</p>
                 <a class="link" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in <span aria-hidden="true">↗</span></a>
               </div>
             </div>
@@ -489,16 +489,17 @@
                 <p class="role__org">Oro Money</p>
                 <h3 class="role__title">Engineering Manager</h3>
                 <p class="role__sub">Senior Frontend Engineer from 07/2025, promoted to EM in 04/2026 · Gandhinagar</p>
+                <p class="role__sub">Award: High Flyer, March 2026</p>
               </div>
               <ul>
                 <li>Lead 18 engineers across frontend, backend, mobile and DevOps.</li>
                 <li>Main engineering contact for Product, Loan Ops, Finance, Growth and Audit; cut the average reply to production issues from 45 minutes to 10.</li>
-                <li>Bring frontend, backend and mobile together to plan each feature, on one shared Git release flow, so releases rarely slip.</li>
+                <li>Took releases from one every two weeks to almost daily, with joint planning, one Git release flow and tests written first.</li>
                 <li>Hired two senior frontend engineers, and mentored three interns who all moved to full-time roles.</li>
                 <li>Started and led the frontend of Ringmaster, a calling platform for 120 callers and 8M+ leads, and wrote its live call handling with a senior backend engineer.</li>
                 <li>Led the merge of three admin apps into one Next.js and TypeScript portal for 80 to 100 staff.</li>
-                <li>Owned all Oro frontend before the promotion: five web apps and four websites.</li>
-                <li>Award: High Flyer (March 2026).</li>
+                <li>Built lead-intake APIs for three partners, and customer reminders by SMS, WhatsApp and email.</li>
+                <li>Before that, owned all frontend: five web apps, four websites.</li>
               </ul>
             </article>
 
@@ -510,11 +511,11 @@
                 <p class="role__sub">Contract · Toronto, remote</p>
               </div>
               <ul>
-                <li>Sole engineer on Surfacemap, Rategate and Awayme: Next.js, MongoDB, Stripe and Upstash on Vercel.</li>
-                <li>Started as a capstone where I led a team of four, then became a paid contract.</li>
+                <li>Built Surfacemap and Rategate alone, and took Awayme forward from a four-person student project: Next.js, MongoDB and Stripe on Vercel.</li>
+                <li>Led that student team of four, then turned the work into a paid contract.</li>
                 <li>Owned each product end to end: requirements, data models, APIs, authentication, billing and background jobs.</li>
                 <li>Designed the Surfacemap dashboards and adjusted its scoring when models hallucinated; three agencies onboarded.</li>
-                <li>Connected Rategate to the Google Business Profile and Facebook Graph APIs to publish reviews.</li>
+                <li>Integrated Rategate with the Google Business Profile and Facebook Graph APIs.</li>
                 <li>Connected Awayme to Google and Outlook calendars, with a time zone for each user.</li>
               </ul>
             </article>
@@ -539,10 +540,10 @@
                 <p class="role__when">2022 · 2023</p>
                 <p class="role__org">Oro Money</p>
                 <h3 class="role__title">Senior Frontend Developer</h3>
-                <p class="role__sub">Chennai · one of the first in-house tech hires</p>
+                <p class="role__sub">Chennai · one of the first in-house frontend engineers</p>
               </div>
               <ul>
-                <li>Migrated the loan ledger app from Vue to React and TypeScript and built the component library later apps reused.</li>
+                <li>Led the move of the loan ledger app from Vue to React and TypeScript, and built the component library later apps reused.</li>
                 <li>Set up the new admin portal in React and TypeScript to replace the one built by an outside agency.</li>
                 <li>Made the loan operations portals usable by keyboard, as the operations team needed.</li>
                 <li>Reviewed code from three junior developers and wrote the onboarding docs.</li>
@@ -557,7 +558,7 @@
                 <p class="role__sub">Employee #5 and first frontend engineer</p>
               </div>
               <ul>
-                <li>Moved the customer and admin portals from Angular to React, learning React on the job; the admin served 200+ companies.</li>
+                <li>Moved the customer and admin portals from Angular to React, learning React on the job; the admin served 100+ companies.</li>
                 <li>Built the customer portal where businesses manage their API keys and track usage.</li>
                 <li>Worked on a B2B platform for identity checks: Aadhaar, PAN and vehicle registration.</li>
                 <li>Promoted to SD2 in about 18 months, then mentored two interns and reviewed all their code before staging.</li>
@@ -569,10 +570,10 @@
                 <p class="role__when">2018 · 2019</p>
                 <p class="role__org">life.ai · Orcaso</p>
                 <h3 class="role__title">Frontend Contractor · Junior Frontend Engineer</h3>
-                <p class="role__sub">Built and published an open-source Angular component library on npm.</p>
+                <p class="role__sub">Contributed components to an open-source Angular library on npm.</p>
               </div>
               <ul>
-                <li>life.ai: hired on contract to build the component library, and still listed as one of its three maintainers.</li>
+                <li>life.ai: added components such as tooltips, banners and buttons on contract, and still listed as one of the three maintainers.</li>
                 <li>Orcaso: joined as an intern and moved to a full-time role after three months.</li>
                 <li>Orcaso: learned Angular in two months and built the interface of a project management tool with it.</li>
               </ul>
@@ -654,6 +655,6 @@
       </div>
     </footer>
 
-    <script src="index.js?v=9"></script>
+    <script src="index.js?v=10"></script>
   </body>
 </html>

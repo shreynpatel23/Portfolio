@@ -722,15 +722,15 @@
     set(qty);
   });
 
-  /* ---------- Experience: scroll through the roles from the first to the latest ----------
-     Roles stay newest first in the markup; position 0 is the earliest. */
+  /* ---------- Experience: scroll through the roles from the latest to the first ----------
+     Roles are newest first in the markup; position 0 is the latest. */
   (function scrub() {
     const root = $(".scrub");
     if (!root || !PIN) return;
     const track = root.closest(".track"), pin = root.closest(".pin");
     const input = $("input", root), stage = $(".scrub__stage", root), list = $(".scrub__ticks", root);
     const dom = $$(".role", root), steps = $$(".round", root);
-    const roles = dom.slice().reverse();
+    const roles = dom;
     const n = roles.length, last = n - 1;
     const text = (el) => el.textContent.replace(/\s+/g, " ").trim();
     let heights = [], stageH = 0, active = -1, scrubbing = false;

@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__field { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .hero__in { position: relative; padding-top: clamp(48px, 9vh, 112px); padding-bottom: 48px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .hero__title { font-size: clamp(64px, 12.4vw, 184px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.92; margin: 20px 0 28px -0.04em; }
 .mask { display: block; overflow: hidden; padding: 0.06em 0.04em 0.14em; margin: -0.06em -0.04em -0.14em; }
 .mask > span { display: block; }

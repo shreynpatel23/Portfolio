@@ -31,7 +31,7 @@ A single, hand-built page: plain HTML, CSS and JavaScript with no build step, se
 | | Marquee | | Slow, constant strip of focus areas |
 | 01 | Selected work | `#work` | Five project cards, each with a working demo, moved through by scrolling, swiping, arrow keys or name: Surfacemap (with the PromptSight note), Oro AI Interview module, Rategate, Awayme, PharmaTrack |
 | 02 | How my team ships | `#approach` | The evals-first agent workflow at Oro Money, and the PromptSight agent-team loop |
-| 03 | Experience | `#experience` | Six roles from 2018 to now, moved through by scrolling or by dragging a slider |
+| 03 | Experience | `#experience` | Six roles, latest first, moved through by scrolling or by dragging a slider |
 | 04 | Open source | | npm library and GitHub |
 | 05 | Stack | `#stack` | Grouped, plain-text skills |
 | 06 | Contact | `#contact` | Email, LinkedIn, GitHub, resume download |
@@ -122,7 +122,7 @@ Cards are the `<article class="card">` elements in the `#work` section. Copy one
 
 ### Add or change a role
 
-Roles are the `<article class="role">` elements in the `#experience` section, newest first. The slider reverses them and builds its stops from each role's date and employer. If the number of roles changes, update the slider's `max` value and the `5 / 6` width of `.scrub__track input`.
+Roles are the `<article class="role">` elements in the `#experience` section, newest first. The slider shows them in the same order and builds its stops from each role's date and employer. If the number of roles changes, update the slider's `max` value and the `5 / 6` width of `.scrub__track input`.
 
 ### Update the stack
 

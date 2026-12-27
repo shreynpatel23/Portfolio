@@ -11,7 +11,7 @@
     <meta property="og:title" content="Shrey Patel · Engineering manager, full stack engineer" />
     <meta
       property="og:description"
-      content="Seven years of React, Next.js and TypeScript in production. Selected work: Surfacemap, Oro AI, Rategate, Awayme, PharmaTrack."
+      content="Seven years of React in production, now with Next.js and TypeScript. Selected work: Surfacemap, Oro AI, Rategate, Awayme, PharmaTrack."
     />
     <meta property="og:url" content="https://shreynpatel.com/" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/styles.css?v=24" />
+    <link rel="stylesheet" href="styles/styles.css?v=25" />
     <script>
       (function () {
         var d = document.documentElement;
@@ -67,8 +67,8 @@
             <span class="rotator"><span class="rotator__word">ship them.</span></span>
           </p>
           <p class="hero__sub enter" style="--i: 3">
-            Seven years of React, Next.js and TypeScript in production. From a startup's first
-            frontend hire to leading 18 engineers across web, backend, mobile and DevOps.
+            Seven years of React in production, now with Next.js and TypeScript. From a startup's
+            first frontend hire to leading 18 engineers across web, backend, mobile and DevOps.
           </p>
           <div class="hero__cta enter" style="--i: 4">
             <a href="#work" class="btn btn--accent">See selected work <span class="btn__ico" aria-hidden="true">↓</span></a>
@@ -150,13 +150,13 @@
                   Each analysis sends 20 questions to four models, 80 calls per run, and scores every
                   model from 0 to 100. I was the sole engineer, and I designed how the data is shown:
                   a heatmap of each model by funnel stage, a treemap of the sources models cite, and a
-                  timeline of how standing drifts.
+                  log of the references they give.
                 </p>
                 <ul class="card__points">
                   <li>Runs execute as durable background workflows that resume after a failure</li>
                   <li>Reworked scoring when hallucinating models gave near-identical results</li>
+                  <li>Three agencies onboarded</li>
                 </ul>
-                <p class="card__aside">I built the same for India as my own product: <a class="ul ul--on" href="https://promptsight.in" target="_blank" rel="noopener">promptsight.in</a></p>
                 <div class="card__links"><a class="btn btn--solid btn--visit" href="https://surfacemap.cc" target="_blank" rel="noopener" aria-label="View website: Surfacemap">View website</a></div>
               </div>
               <div class="card__demo">
@@ -200,15 +200,15 @@
               <div class="card__in">
               <div class="card__text">
                 <div class="card__meta">
-                  <span class="tag">Client · Oro AI</span>
+                  <span class="tag">Freelance · Oro AI</span>
                   <span class="mono">02 / 05</span>
                 </div>
                 <h3 class="card__title">Oro AI · Interview module</h3>
-                <p class="card__tagline">AI interview practice, and help during the real one.</p>
+                <p class="card__tagline">Mock interviews with feedback after every answer.</p>
                 <p class="card__body">
                   Oro AI is a US interview-prep startup. I built its Interview module end to end: mock
-                  interviews tailored to the role with feedback after every answer, a live co-pilot that
-                  suggests answers during a real interview, and a history of past sessions with transcripts
+                  interviews tailored to the role with feedback after every answer, a live co-pilot,
+                  and a history of past sessions with transcripts
                   and code.
                 </p>
                 <ul class="card__points">
@@ -474,12 +474,12 @@
 
         <div class="wrap scrub">
           <div class="scrub__bar">
-            <button type="button" class="round" data-step="-1" aria-label="Earlier role">←</button>
+            <button type="button" class="round" data-step="-1" aria-label="More recent role">←</button>
             <div class="scrub__track">
-              <input type="range" min="0" max="5" step="0.01" value="0" aria-label="Role, earliest to latest" />
+              <input type="range" min="0" max="5" step="0.01" value="0" aria-label="Role, latest to earliest" />
               <ol class="scrub__ticks"></ol>
             </div>
-            <button type="button" class="round" data-step="1" aria-label="Later role">→</button>
+            <button type="button" class="round" data-step="1" aria-label="Earlier role">→</button>
           </div>
 
           <div class="scrub__stage">
@@ -492,7 +492,7 @@
                 <p class="role__sub">Award: High Flyer, March 2026</p>
               </div>
               <ul>
-                <li>Lead 18 engineers across frontend, backend, mobile and DevOps.</li>
+                <li>Lead 18 engineers across frontend, backend, mobile and DevOps; hold 1:1s and own appraisals for all 18.</li>
                 <li>Main engineering contact for Product, Loan Ops, Finance, Growth and Audit; cut the average reply to production issues from 45 minutes to 10.</li>
                 <li>Took releases from one every two weeks to almost daily, with joint planning, one Git release flow and tests written first.</li>
                 <li>Hired two senior frontend engineers, and mentored three interns who all moved to full-time roles.</li>
@@ -655,6 +655,6 @@
       </div>
     </footer>
 
-    <script src="index.js?v=10"></script>
+    <script src="index.js?v=11"></script>
   </body>
 </html>
